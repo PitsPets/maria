@@ -749,61 +749,71 @@
 
     const renderInventory = () => {
       catalogCount.textContent = `${state.inventory.length} products`;
-      inventoryTable.innerHTML = state.inventory
-        .map(
-          (item) => `
-            <tr>
-              <td>${item.name}</td>
-              <td class="muted">${item.sku}</td>
-              <td>${item.category}</td>
-              <td><span class="badge ${item.stock < 8 ? 'warning' : 'success'}">${item.stock} on hand</span></td>
-              <td>${formatCurrency(item.cost)}</td>
-              <td>${formatCurrency(item.price)}</td>
-              <td><button class="btn small secondary" data-action="edit" data-sku="${item.sku}">Edit</button></td>
-            </tr>
-          `
-        )
-        .join('');
+      inventoryTable.replaceChildren();
+      for (const item of state.inventory) {
+        const row = inventoryTable.insertRow();
+        row.insertCell().textContent = item.name;
+        const skuCell = row.insertCell();
+        skuCell.className = 'muted';
+        skuCell.textContent = item.sku;
+        row.insertCell().textContent = item.category;
+        const stock = document.createElement('span');
+        stock.className = `badge ${item.stock < 8 ? 'warning' : 'success'}`;
+        stock.textContent = `${item.stock} on hand`;
+        row.insertCell().append(stock);
+        row.insertCell().textContent = formatCurrency(item.cost);
+        row.insertCell().textContent = formatCurrency(item.price);
+        const edit = document.createElement('button');
+        edit.className = 'btn small secondary';
+        edit.dataset.action = 'edit';
+        edit.dataset.sku = item.sku;
+        edit.textContent = 'Edit';
+        row.insertCell().append(edit);
+      }
 
       const low = state.inventory.filter((i) => i.stock < 10);
       lowStockCount.textContent = `${low.length} alerts`;
-      lowStockList.innerHTML =
-        low
-          .map(
-            (item) => `
-          <div class="product-card">
-            <div class="flex" style="justify-content: space-between">
-              <h4>${item.name}</h4>
-              <span class="pill">${item.category}</span>
-            </div>
-            <div class="muted">SKU ${item.sku}</div>
-            <div class="badge warning">${item.stock} remaining</div>
-            <div class="muted" style="font-size: 12px">Reorder to keep service levels high.</div>
-          </div>
-        `
-          )
-          .join('') || '<p class="muted">No low-stock items.</p>';
+      lowStockList.replaceChildren();
+      for (const item of low) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="flex" style="justify-content: space-between"><h4></h4><span class="pill"></span></div>
+          <div class="muted"></div>
+          <div class="badge warning"></div>
+          <div class="muted" style="font-size: 12px">Reorder to keep service levels high.</div>`;
+        card.querySelector('h4').textContent = item.name;
+        card.querySelector('.pill').textContent = item.category;
+        card.querySelector('.muted').textContent = `SKU ${item.sku}`;
+        card.querySelector('.badge').textContent = `${item.stock} remaining`;
+        lowStockList.append(card);
+      }
+      if (!low.length) lowStockList.innerHTML = '<p class="muted">No low-stock items.</p>';
     };
 
     const renderProducts = () => {
-      productCards.innerHTML = state.inventory
-        .map(
-          (item) => `
-          <div class="product-card">
-            <div class="flex" style="justify-content: space-between">
-              <h4>${item.name}</h4>
-              <span class="badge info">${formatCurrency(item.price)}</span>
-            </div>
-            <div class="muted">${item.category} · SKU ${item.sku}</div>
-            <div class="muted">${item.stock} in stock</div>
-            <div class="flex">
-              <input type="number" min="1" max="${item.stock}" value="1" data-sku="${item.sku}" style="width: 70px" />
-              <button class="btn" data-action="add" data-sku="${item.sku}" style="padding: 10px 12px">Add</button>
-            </div>
-          </div>
-        `
-        )
-        .join('');
+      productCards.replaceChildren();
+      for (const item of state.inventory) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="flex" style="justify-content: space-between"><h4></h4><span class="badge info"></span></div>
+          <div class="muted product-details"></div>
+          <div class="muted product-stock"></div>
+          <div class="flex">
+            <input type="number" min="1" value="1" style="width: 70px" />
+            <button class="btn" data-action="add" style="padding: 10px 12px">Add</button>
+          </div>`;
+        card.querySelector('h4').textContent = item.name;
+        card.querySelector('.badge').textContent = formatCurrency(item.price);
+        card.querySelector('.product-details').textContent = `${item.category} · SKU ${item.sku}`;
+        card.querySelector('.product-stock').textContent = `${item.stock} in stock`;
+        const input = card.querySelector('input');
+        input.max = item.stock;
+        input.dataset.sku = item.sku;
+        card.querySelector('button').dataset.sku = item.sku;
+        productCards.append(card);
+      }
     };
 
     const renderCart = () => {
@@ -815,22 +825,29 @@
         return;
       }
 
-      const rows = state.cart
-        .map((line) => {
-          const item = state.inventory.find((i) => i.sku === line.sku);
-          const lineTotal = item.price * line.qty;
-          return `
-            <tr>
-              <td>${item.name}</td>
-              <td><input type="number" min="1" max="${item.stock + line.qty}" value="${line.qty}" data-action="qty" data-sku="${line.sku}" style="width: 70px" /></td>
-              <td>${formatCurrency(item.price)}</td>
-              <td>${formatCurrency(lineTotal)}</td>
-              <td><button class="btn secondary" data-action="remove" data-sku="${line.sku}">Remove</button></td>
-            </tr>
-          `;
-        })
-        .join('');
-      cartTable.innerHTML = rows;
+      cartTable.replaceChildren();
+      for (const line of state.cart) {
+        const item = state.inventory.find((i) => i.sku === line.sku);
+        const row = cartTable.insertRow();
+        row.insertCell().textContent = item.name;
+        const qty = document.createElement('input');
+        qty.type = 'number';
+        qty.min = 1;
+        qty.max = item.stock + line.qty;
+        qty.value = line.qty;
+        qty.dataset.action = 'qty';
+        qty.dataset.sku = line.sku;
+        qty.style.width = '70px';
+        row.insertCell().append(qty);
+        row.insertCell().textContent = formatCurrency(item.price);
+        row.insertCell().textContent = formatCurrency(item.price * line.qty);
+        const remove = document.createElement('button');
+        remove.className = 'btn secondary';
+        remove.dataset.action = 'remove';
+        remove.dataset.sku = line.sku;
+        remove.textContent = 'Remove';
+        row.insertCell().append(remove);
+      }
 
       const subtotal = state.cart.reduce((sum, line) => {
         const item = state.inventory.find((i) => i.sku === line.sku);
@@ -911,22 +928,18 @@
     };
 
     const renderLedger = () => {
-      const rows = state.ledger
-        .slice()
-        .reverse()
-        .map(
-          (entry) => `
-          <tr>
-            <td>${entry.date}</td>
-            <td>${entry.description}</td>
-            <td>${entry.category}</td>
-            <td><span class="badge ${entry.type === 'Income' ? 'success' : 'warning'}">${entry.type}</span></td>
-            <td>${formatCurrency(entry.amount)}</td>
-          </tr>
-        `
-        )
-        .join('');
-      ledgerTable.innerHTML = rows;
+      ledgerTable.replaceChildren();
+      for (const entry of state.ledger.slice().reverse()) {
+        const row = ledgerTable.insertRow();
+        row.insertCell().textContent = entry.date;
+        row.insertCell().textContent = entry.description;
+        row.insertCell().textContent = entry.category;
+        const type = document.createElement('span');
+        type.className = `badge ${entry.type === 'Income' ? 'success' : 'warning'}`;
+        type.textContent = entry.type;
+        row.insertCell().append(type);
+        row.insertCell().textContent = formatCurrency(entry.amount);
+      }
 
       const income = state.ledger.filter((e) => e.type === 'Income').reduce((s, e) => s + e.amount, 0);
       const expense = state.ledger.filter((e) => e.type === 'Expense').reduce((s, e) => s + e.amount, 0);
