@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: rgba(255, 255, 255, 0.05);
-      --muted: #cbd5e1;
-      --primary: #22d3ee;
-      --primary-strong: #06b6d4;
-      --accent: #a855f7;
-      --danger: #f472b6;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --grid: rgba(255, 255, 255, 0.06);
+      --bg: #1b1021;
+      --surface: rgba(255, 255, 255, 0.08);
+      --muted: #f9a8d4;
+      --primary: #ec4899;
+      --primary-strong: #db2777;
+      --accent: #f472b6;
+      --danger: #f43f5e;
+      --success: #86efac;
+      --warning: #fcd34d;
+      --grid: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -28,13 +28,23 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 10% 20%, rgba(34, 211, 238, 0.08), transparent 25%),
-        radial-gradient(circle at 80% 0%, rgba(168, 85, 247, 0.12), transparent 30%),
-        linear-gradient(135deg, #0b1226, #0f172a 55%, #0b1226);
-      color: #e2e8f0;
+      background: radial-gradient(circle at 10% 20%, rgba(252, 231, 243, 0.28), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(236, 72, 153, 0.24), transparent 30%),
+        linear-gradient(140deg, #140917, #27102b 55%, #140917);
+      background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f9a8d4' stroke-width='1.4' opacity='0.32'%3E%3Ccircle cx='44' cy='44' r='18'/%3E%3Ccircle cx='44' cy='44' r='6'/%3E%3Ccircle cx='156' cy='156' r='18'/%3E%3Ccircle cx='156' cy='156' r='6'/%3E%3Cpath d='M100 24c10 7 14 19 10 30s-14 19-26 19c-4-11 0-23 10-30 6-4 6-12 6-19z' fill='%23fbcfe8' fill-opacity='0.3' stroke='none'/%3E%3Cpath d='M100 176c-10-7-14-19-10-30s14-19 26-19c4 11 0 23-10 30-6 4-6 12-6 19z' fill='%23fbcfe8' fill-opacity='0.3' stroke='none'/%3E%3Cpath d='M24 100c7-10 19-14 30-10s19 14 19 26c-11 4-23 0-30-10-4-6-12-6-19-6z' fill='%23fbcfe8' fill-opacity='0.3' stroke='none'/%3E%3Cpath d='M176 100c-7 10-19 14-30 10s-19-14-19-26c11-4 23 0 30 10 4 6 12 6 19 6z' fill='%23fbcfe8' fill-opacity='0.3' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+      color: #fff6fc;
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.6;
       padding-bottom: 4rem;
+      background-blend-mode: screen, normal;
+    }
+
+    main {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0 18px 40px;
+      display: grid;
+      gap: 22px;
     }
 
     header {
@@ -43,11 +53,16 @@
       align-items: center;
       justify-content: space-between;
       backdrop-filter: blur(12px);
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(27, 16, 33, 0.92);
       position: sticky;
       top: 0;
       z-index: 10;
       border-bottom: 1px solid var(--surface);
+      max-width: 1180px;
+      margin: 0 auto 8px;
+      width: calc(100% - 40px);
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
     .brand {
@@ -62,12 +77,12 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: radial-gradient(circle at 20% 20%, #fce7f3, #f472b6 45%, #db2777 90%);
       display: grid;
       place-items: center;
-      color: #0f172a;
+      color: #2e0c27;
       font-weight: 800;
-      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.35);
     }
 
     nav {
@@ -78,7 +93,7 @@
     }
 
     nav a {
-      color: var(--muted);
+      color: #fed7e2;
       text-decoration: none;
       padding: 10px 14px;
       border-radius: 10px;
@@ -86,8 +101,8 @@
     }
 
     nav a:hover {
-      color: #fff;
-      background: var(--surface);
+      color: #2e0c27;
+      background: rgba(255, 240, 246, 0.8);
     }
 
     .hero {
@@ -121,26 +136,27 @@
       font-weight: 600;
       border-radius: 12px;
       padding: 12px 16px;
-      color: #0f172a;
-      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
-      box-shadow: 0 12px 30px rgba(34, 211, 238, 0.25);
+      color: #2e0c27;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn.secondary {
-      background: var(--surface);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fce7f3;
       box-shadow: none;
+      border: 1px solid rgba(244, 114, 182, 0.4);
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(34, 211, 238, 0.35);
+      box-shadow: 0 16px 38px rgba(244, 114, 182, 0.45);
     }
 
     .panel {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--surface);
+      background: rgba(255, 240, 246, 0.1);
+      border: 1px solid rgba(244, 114, 182, 0.3);
       border-radius: 18px;
       padding: 18px;
       backdrop-filter: blur(12px);
@@ -159,12 +175,13 @@
     .stat {
       padding: 14px;
       border-radius: 14px;
-      background: linear-gradient(145deg, rgba(34, 211, 238, 0.12), rgba(168, 85, 247, 0.08));
-      border: 1px solid var(--surface);
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.2), rgba(219, 39, 119, 0.22));
+      border: 1px solid rgba(244, 114, 182, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .stat .label {
-      color: var(--muted);
+      color: #fbcfe8;
       font-size: 13px;
     }
 
@@ -186,20 +203,29 @@
       gap: 12px;
     }
 
+    .section-title h2::after,
+    .section-title h3::after {
+      content: '✿';
+      margin-left: 8px;
+      font-size: 14px;
+      color: #f472b6;
+      filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.6));
+    }
+
     .tag {
       font-size: 12px;
-      color: #0f172a;
+      color: #2e0c27;
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(34, 211, 238, 0.9);
+      background: linear-gradient(120deg, rgba(244, 114, 182, 0.95), rgba(236, 72, 153, 0.9));
       font-weight: 700;
-      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
     }
 
     form {
       display: grid;
       gap: 12px;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       align-items: end;
     }
 
@@ -212,40 +238,49 @@
 
     input, select {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--surface);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: #e2e8f0;
+      background: rgba(255, 240, 246, 0.12);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff6fc;
       font-size: 14px;
       outline: none;
-      transition: border 0.2s ease, box-shadow 0.2s ease;
+      transition: border 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     input:focus, select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.24);
+      transform: translateY(-1px);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 14px;
+      background: rgba(255, 240, 246, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     th, td {
       text-align: left;
-      padding: 12px;
+      padding: 12px 10px;
     }
 
     th {
-      color: var(--muted);
-      font-weight: 600;
-      border-bottom: 1px solid var(--surface);
+      color: #fee2f4;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(244, 114, 182, 0.35);
+      background: rgba(27, 16, 33, 0.65);
     }
 
     tr + tr td {
       border-top: 1px solid var(--surface);
+    }
+
+    tbody tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.03);
     }
 
     .badge {
@@ -258,15 +293,15 @@
       font-weight: 600;
     }
 
-    .badge.success { background: rgba(52, 211, 153, 0.15); color: #bbf7d0; }
-    .badge.warning { background: rgba(251, 191, 36, 0.18); color: #fef3c7; }
-    .badge.info { background: rgba(168, 85, 247, 0.15); color: #ede9fe; }
+    .badge.success { background: rgba(134, 239, 172, 0.18); color: #dcfce7; }
+    .badge.warning { background: rgba(252, 211, 77, 0.22); color: #fef9c3; }
+    .badge.info { background: rgba(244, 114, 182, 0.18); color: #ffe4f3; }
 
     .pill {
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
+      background: rgba(255, 240, 246, 0.08);
+      color: #fce7f3;
       font-size: 12px;
     }
 
@@ -290,8 +325,8 @@
     }
 
     .product-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--surface);
+      background: rgba(255, 240, 246, 0.08);
+      border: 1px solid rgba(244, 114, 182, 0.28);
       padding: 12px;
       border-radius: 14px;
       display: grid;
@@ -303,15 +338,15 @@
       font-size: 16px;
     }
 
-    .muted { color: var(--muted); font-size: 13px; }
+    .muted { color: #fbcfe8; font-size: 13px; }
 
     .cart-table td { vertical-align: middle; }
 
     .totals {
       display: grid;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed var(--surface);
+      background: rgba(255, 240, 246, 0.08);
+      border: 1px dashed rgba(244, 114, 182, 0.45);
       padding: 12px;
       border-radius: 12px;
     }
@@ -326,7 +361,7 @@
     .mini-bar {
       height: 52px;
       border-radius: 8px 8px 4px 4px;
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.7), rgba(15, 23, 42, 0.3));
+      background: linear-gradient(180deg, rgba(244, 114, 182, 0.7), rgba(27, 16, 33, 0.25));
       position: relative;
       overflow: hidden;
     }
@@ -336,7 +371,7 @@
       position: absolute;
       inset: auto 0 0 0;
       height: var(--value, 50%);
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.75), rgba(34, 211, 238, 0.6));
+      background: linear-gradient(180deg, rgba(236, 72, 153, 0.8), rgba(244, 114, 182, 0.65));
     }
 
     .responsive-two {
@@ -346,9 +381,28 @@
       align-items: start;
     }
 
+    .btn.small {
+      padding: 8px 10px;
+      font-size: 12px;
+      box-shadow: none;
+    }
+
+    .form-hint {
+      grid-column: 1 / -1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 240, 246, 0.08);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+      color: #fef2f8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
     footer {
       text-align: center;
-      color: var(--muted);
+      color: #fbcfe8;
       font-size: 13px;
       margin-top: 48px;
     }
@@ -376,6 +430,7 @@
     </nav>
   </header>
 
+  <main>
   <section class="hero">
     <div>
       <div class="tag">Demo Workspace</div>
@@ -403,6 +458,10 @@
         <span class="pill" id="inventoryValue"></span>
       </div>
       <form id="inventoryForm">
+        <div class="form-hint">
+          <span id="formHintText">Add new items or click edit in the catalog.</span>
+          <button class="btn small secondary" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        </div>
         <div>
           <label for="name">Item name</label>
           <input id="name" name="name" placeholder="E.g. Thermal Printer" required />
@@ -428,7 +487,7 @@
           <input type="number" id="price" name="price" min="0" step="0.01" value="199" required />
         </div>
         <div>
-          <button class="btn" type="submit">Add product</button>
+          <button class="btn" type="submit" id="inventorySubmit">Add product</button>
         </div>
       </form>
       <div class="responsive-two" style="margin-top: 14px">
@@ -440,18 +499,19 @@
           <div style="overflow-x: auto">
             <table>
               <thead>
-                <tr>
-                  <th>Item</th>
-                  <th>SKU</th>
-                  <th>Category</th>
-                  <th>Stock</th>
-                  <th>Cost</th>
-                  <th>Price</th>
-                </tr>
-              </thead>
-              <tbody id="inventoryTable"></tbody>
-            </table>
-          </div>
+              <tr>
+                <th>Item</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+          </table>
+        </div>
         </div>
         <div class="panel" style="padding: 12px">
           <div class="section-title">
@@ -570,6 +630,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
     Built for the prompt: accounting + inventory + POS. Data is ephemeral; refresh to start over.
   </footer>
@@ -613,6 +675,11 @@
     const flowTag = document.getElementById('flowTag');
     const miniChart = document.getElementById('miniChart');
     const flowChart = document.getElementById('flowChart');
+    const inventoryForm = document.getElementById('inventoryForm');
+    const inventorySubmit = document.getElementById('inventorySubmit');
+    const cancelEdit = document.getElementById('cancelEdit');
+    const formHintText = document.getElementById('formHintText');
+    let editingSku = null;
 
     const renderStats = () => {
       const revenue = state.ledger.filter((e) => e.type === 'Income').reduce((sum, e) => sum + e.amount, 0);
@@ -656,62 +723,97 @@
         .join('');
     };
 
+    const setFormMode = (mode, item) => {
+      if (mode === 'edit' && item) {
+        editingSku = item.sku;
+        inventoryForm.name.value = item.name;
+        inventoryForm.sku.value = item.sku;
+        inventoryForm.category.value = item.category;
+        inventoryForm.stock.value = item.stock;
+        inventoryForm.cost.value = item.cost;
+        inventoryForm.price.value = item.price;
+        inventorySubmit.textContent = 'Save changes';
+        formHintText.textContent = `Editing ${item.name} (${item.sku})`;
+        cancelEdit.hidden = false;
+      } else {
+        editingSku = null;
+        inventoryForm.reset();
+        inventoryForm.stock.value = 10;
+        inventoryForm.cost.value = 120;
+        inventoryForm.price.value = 199;
+        inventorySubmit.textContent = 'Add product';
+        formHintText.textContent = 'Add new items or click edit in the catalog.';
+        cancelEdit.hidden = true;
+      }
+    };
+
     const renderInventory = () => {
       catalogCount.textContent = `${state.inventory.length} products`;
-      inventoryTable.innerHTML = state.inventory
-        .map(
-          (item) => `
-            <tr>
-              <td>${item.name}</td>
-              <td class="muted">${item.sku}</td>
-              <td>${item.category}</td>
-              <td><span class="badge ${item.stock < 8 ? 'warning' : 'success'}">${item.stock} on hand</span></td>
-              <td>${formatCurrency(item.cost)}</td>
-              <td>${formatCurrency(item.price)}</td>
-            </tr>
-          `
-        )
-        .join('');
+      inventoryTable.replaceChildren();
+      for (const item of state.inventory) {
+        const row = inventoryTable.insertRow();
+        row.insertCell().textContent = item.name;
+        const skuCell = row.insertCell();
+        skuCell.className = 'muted';
+        skuCell.textContent = item.sku;
+        row.insertCell().textContent = item.category;
+        const stock = document.createElement('span');
+        stock.className = `badge ${item.stock < 8 ? 'warning' : 'success'}`;
+        stock.textContent = `${item.stock} on hand`;
+        row.insertCell().append(stock);
+        row.insertCell().textContent = formatCurrency(item.cost);
+        row.insertCell().textContent = formatCurrency(item.price);
+        const edit = document.createElement('button');
+        edit.className = 'btn small secondary';
+        edit.dataset.action = 'edit';
+        edit.dataset.sku = item.sku;
+        edit.textContent = 'Edit';
+        row.insertCell().append(edit);
+      }
 
       const low = state.inventory.filter((i) => i.stock < 10);
       lowStockCount.textContent = `${low.length} alerts`;
-      lowStockList.innerHTML =
-        low
-          .map(
-            (item) => `
-          <div class="product-card">
-            <div class="flex" style="justify-content: space-between">
-              <h4>${item.name}</h4>
-              <span class="pill">${item.category}</span>
-            </div>
-            <div class="muted">SKU ${item.sku}</div>
-            <div class="badge warning">${item.stock} remaining</div>
-            <div class="muted" style="font-size: 12px">Reorder to keep service levels high.</div>
-          </div>
-        `
-          )
-          .join('') || '<p class="muted">No low-stock items.</p>';
+      lowStockList.replaceChildren();
+      for (const item of low) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="flex" style="justify-content: space-between"><h4></h4><span class="pill"></span></div>
+          <div class="muted"></div>
+          <div class="badge warning"></div>
+          <div class="muted" style="font-size: 12px">Reorder to keep service levels high.</div>`;
+        card.querySelector('h4').textContent = item.name;
+        card.querySelector('.pill').textContent = item.category;
+        card.querySelector('.muted').textContent = `SKU ${item.sku}`;
+        card.querySelector('.badge').textContent = `${item.stock} remaining`;
+        lowStockList.append(card);
+      }
+      if (!low.length) lowStockList.innerHTML = '<p class="muted">No low-stock items.</p>';
     };
 
     const renderProducts = () => {
-      productCards.innerHTML = state.inventory
-        .map(
-          (item) => `
-          <div class="product-card">
-            <div class="flex" style="justify-content: space-between">
-              <h4>${item.name}</h4>
-              <span class="badge info">${formatCurrency(item.price)}</span>
-            </div>
-            <div class="muted">${item.category} · SKU ${item.sku}</div>
-            <div class="muted">${item.stock} in stock</div>
-            <div class="flex">
-              <input type="number" min="1" max="${item.stock}" value="1" data-sku="${item.sku}" style="width: 70px" />
-              <button class="btn" data-action="add" data-sku="${item.sku}" style="padding: 10px 12px">Add</button>
-            </div>
-          </div>
-        `
-        )
-        .join('');
+      productCards.replaceChildren();
+      for (const item of state.inventory) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="flex" style="justify-content: space-between"><h4></h4><span class="badge info"></span></div>
+          <div class="muted product-details"></div>
+          <div class="muted product-stock"></div>
+          <div class="flex">
+            <input type="number" min="1" value="1" style="width: 70px" />
+            <button class="btn" data-action="add" style="padding: 10px 12px">Add</button>
+          </div>`;
+        card.querySelector('h4').textContent = item.name;
+        card.querySelector('.badge').textContent = formatCurrency(item.price);
+        card.querySelector('.product-details').textContent = `${item.category} · SKU ${item.sku}`;
+        card.querySelector('.product-stock').textContent = `${item.stock} in stock`;
+        const input = card.querySelector('input');
+        input.max = item.stock;
+        input.dataset.sku = item.sku;
+        card.querySelector('button').dataset.sku = item.sku;
+        productCards.append(card);
+      }
     };
 
     const renderCart = () => {
@@ -723,22 +825,29 @@
         return;
       }
 
-      const rows = state.cart
-        .map((line) => {
-          const item = state.inventory.find((i) => i.sku === line.sku);
-          const lineTotal = item.price * line.qty;
-          return `
-            <tr>
-              <td>${item.name}</td>
-              <td><input type="number" min="1" max="${item.stock + line.qty}" value="${line.qty}" data-action="qty" data-sku="${line.sku}" style="width: 70px" /></td>
-              <td>${formatCurrency(item.price)}</td>
-              <td>${formatCurrency(lineTotal)}</td>
-              <td><button class="btn secondary" data-action="remove" data-sku="${line.sku}">Remove</button></td>
-            </tr>
-          `;
-        })
-        .join('');
-      cartTable.innerHTML = rows;
+      cartTable.replaceChildren();
+      for (const line of state.cart) {
+        const item = state.inventory.find((i) => i.sku === line.sku);
+        const row = cartTable.insertRow();
+        row.insertCell().textContent = item.name;
+        const qty = document.createElement('input');
+        qty.type = 'number';
+        qty.min = 1;
+        qty.max = item.stock + line.qty;
+        qty.value = line.qty;
+        qty.dataset.action = 'qty';
+        qty.dataset.sku = line.sku;
+        qty.style.width = '70px';
+        row.insertCell().append(qty);
+        row.insertCell().textContent = formatCurrency(item.price);
+        row.insertCell().textContent = formatCurrency(item.price * line.qty);
+        const remove = document.createElement('button');
+        remove.className = 'btn secondary';
+        remove.dataset.action = 'remove';
+        remove.dataset.sku = line.sku;
+        remove.textContent = 'Remove';
+        row.insertCell().append(remove);
+      }
 
       const subtotal = state.cart.reduce((sum, line) => {
         const item = state.inventory.find((i) => i.sku === line.sku);
@@ -819,22 +928,18 @@
     };
 
     const renderLedger = () => {
-      const rows = state.ledger
-        .slice()
-        .reverse()
-        .map(
-          (entry) => `
-          <tr>
-            <td>${entry.date}</td>
-            <td>${entry.description}</td>
-            <td>${entry.category}</td>
-            <td><span class="badge ${entry.type === 'Income' ? 'success' : 'warning'}">${entry.type}</span></td>
-            <td>${formatCurrency(entry.amount)}</td>
-          </tr>
-        `
-        )
-        .join('');
-      ledgerTable.innerHTML = rows;
+      ledgerTable.replaceChildren();
+      for (const entry of state.ledger.slice().reverse()) {
+        const row = ledgerTable.insertRow();
+        row.insertCell().textContent = entry.date;
+        row.insertCell().textContent = entry.description;
+        row.insertCell().textContent = entry.category;
+        const type = document.createElement('span');
+        type.className = `badge ${entry.type === 'Income' ? 'success' : 'warning'}`;
+        type.textContent = entry.type;
+        row.insertCell().append(type);
+        row.insertCell().textContent = formatCurrency(entry.amount);
+      }
 
       const income = state.ledger.filter((e) => e.type === 'Income').reduce((s, e) => s + e.amount, 0);
       const expense = state.ledger.filter((e) => e.type === 'Expense').reduce((s, e) => s + e.amount, 0);
@@ -852,7 +957,16 @@
       renderMiniChart(flowChart, [income / 500, expense / 500, profit / 500, Math.max(0, profit) / 500, income / 700, expense / 700]);
     };
 
-    document.getElementById('inventoryForm').addEventListener('submit', (e) => {
+    inventoryTable.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action="edit"]');
+      if (!btn) return;
+      const item = state.inventory.find((i) => i.sku === btn.dataset.sku);
+      if (item) setFormMode('edit', item);
+    });
+
+    cancelEdit.addEventListener('click', () => setFormMode('add'));
+
+    inventoryForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const form = e.target;
       const payload = {
@@ -863,8 +977,26 @@
         cost: Number(form.cost.value),
         price: Number(form.price.value)
       };
-      state.inventory.push(payload);
-      form.reset();
+
+      const duplicateSku = state.inventory.some((i) => i.sku === payload.sku && i.sku !== editingSku);
+      if (duplicateSku) {
+        alert('SKU must be unique.');
+        return;
+      }
+
+      if (editingSku) {
+        const idx = state.inventory.findIndex((i) => i.sku === editingSku);
+        if (idx !== -1) {
+          state.inventory[idx] = payload;
+          state.cart = state.cart.map((line) =>
+            line.sku === editingSku ? { ...line, sku: payload.sku, qty: Math.min(line.qty, payload.stock) } : line
+          );
+        }
+      } else {
+        state.inventory.push(payload);
+      }
+
+      setFormMode('add');
       renderInventory();
       renderProducts();
       renderStats();
@@ -925,6 +1057,7 @@
       URL.revokeObjectURL(data);
     });
 
+    setFormMode('add');
     renderInventory();
     renderProducts();
     renderStats();
